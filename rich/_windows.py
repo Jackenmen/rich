@@ -1,6 +1,5 @@
 import sys
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -35,7 +34,7 @@ try:
 except (AttributeError, ImportError, ValueError):
     # Fallback if we can't load the Windows DLL
     def get_windows_console_features(
-        fileno: Optional[int] = None,
+        fileno: int | None = None,
     ) -> WindowsConsoleFeatures:
         features = WindowsConsoleFeatures()
         return features
@@ -43,7 +42,7 @@ except (AttributeError, ImportError, ValueError):
 else:
 
     def get_windows_console_features(
-        fileno: Optional[int] = None,
+        fileno: int | None = None,
     ) -> WindowsConsoleFeatures:
         """Get windows console features.
 
